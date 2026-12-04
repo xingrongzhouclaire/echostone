@@ -1015,5 +1015,26 @@ const ambient = (() => {
   ['mousemove', 'pointerdown'].forEach(ev => document.addEventListener(ev, poke, { passive: true }));
 })();
 </script>
+<style id="phone-scale">
+  .phone { position: relative; overflow: hidden; }
+  .phone iframe { position: absolute; left: 0; top: 0; width: 390px; transform-origin: 0 0; }
+</style>
+<script id="phone-scale-js">
+{
+  const ph = document.querySelector('.phone'), fr = document.getElementById('app');
+  const fit = () => {
+    const cs = getComputedStyle(ph), pad = parseFloat(cs.paddingLeft) || 0;
+    const iw = ph.clientWidth - pad * 2, ih = ph.clientHeight - pad * 2;
+    if (iw <= 0 || ih <= 0) return;
+    const s = iw / 390;
+    fr.style.left = pad + 'px'; fr.style.top = pad + 'px';
+    fr.style.height = (ih / s) + 'px';
+    fr.style.transform = 'scale(' + s + ')';
+    fr.style.borderRadius = (parseFloat(getComputedStyle(ph).borderRadius) - pad) / s + 'px';
+  };
+  new ResizeObserver(fit).observe(ph);
+  addEventListener('resize', fit); fit();
+}
+</script>
 </body>
 </html>
